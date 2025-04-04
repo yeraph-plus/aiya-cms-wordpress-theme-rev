@@ -1,7 +1,7 @@
 /node_modules
 /vendor
-/plugins
-/embed
+/.vscode
+
 .env
 .env.backup
 .phpunit.result.cache

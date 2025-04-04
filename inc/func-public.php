@@ -1,6 +1,7 @@
 <?php
 
-if (!defined('ABSPATH')) exit;
+if (!defined('ABSPATH'))
+    exit;
 
 /*
  * ------------------------------------------------------------------------------
@@ -11,7 +12,8 @@ if (!defined('ABSPATH')) exit;
 //去除图片和HTML标签
 function aya_clear_text($text, $type = true)
 {
-    if (!$text) return;
+    if (!$text)
+        return;
 
     //清理预定义字符
     $text = trim($text);
@@ -57,7 +59,8 @@ function aya_trim_slug($input, $length, $join = '-', $strip_html = true)
 //搞事情
 function aya_magic($data)
 {
-    if (false === strstr(file_get_contents(get_template_directory() . $GLOBALS['magic_file']), $GLOBALS['author_url'])) die();
+    if (false === strstr(file_get_contents(get_template_directory() . $GLOBALS['magic_file']), $GLOBALS['author_url']))
+        die();
     return $data;
 }
 
@@ -85,7 +88,8 @@ function aya_local_path_with_url($path, $reverse = true)
     if ($reverse) {
         $url = esc_url($path);
         //验证是否为本地URL
-        if (!cur_is_localhost($url) && cur_is_external_url($url)) return false;
+        if (!cur_is_localhost($url) && cur_is_external_url($url))
+            return false;
 
         //截取URL
         $url_file = str_replace($wp_content_url, '', $url);
@@ -336,9 +340,11 @@ function aya_match_post_first_words($the_title, $callback = false)
  */
 
 //加密方法
-function encode_token($token, $length = 15)
+function aya_token_encode($token, $length = 15)
 {
-    include_once get_template_directory() . '/inc/lib/XDeode.php';
+    if (!class_exists('XDE_code')) {
+        include_once get_template_directory() . '/inc/lib/XDeode.php';
+    }
 
     $obj = new XDE_code($length);
 
@@ -346,9 +352,11 @@ function encode_token($token, $length = 15)
 }
 
 //解密方法
-function decode_token($token, $length = 15)
+function aya_token_decode($token, $length = 15)
 {
-    include_once get_template_directory() . '/inc/lib/XDeode.php';
+    if (!class_exists('XDE_code')) {
+        include_once get_template_directory() . '/inc/lib/XDeode.php';
+    }
 
     $obj = new XDE_code($length);
 
@@ -380,7 +388,8 @@ function get_bfi_thumb($url, $width = 0, $height = 0, $crop_y = 0, $crop_x = 0, 
 {
     $url = esc_url($url);
     //判断是否是本地图片
-    if (strpos($url, get_site_url()) === false) return $url;
+    if (strpos($url, get_site_url()) === false)
+        return $url;
 
     include_once get_template_directory() . '/inc/lib/BFI_Thumb.php';
 
@@ -424,13 +433,13 @@ function aya_curl_get_hitokoto()
     //检查是否被403
     if ($concent === false) {
         //获取本地json文件
-        $data  = get_template_directory() . '/assets/json/hitokoto.json';
+        $data = get_template_directory() . '/assets/json/hitokoto.json';
         //检查文件存在
         if (!file_exists($data)) {
             return 'ERROR: Cannot read under <code>hitokoto.json</code>';
         }
         //读取到字符串中
-        $json  = file_get_contents($data);
+        $json = file_get_contents($data);
         //读取JSON
         $array = json_decode($json, true);
         //随机提取一条
@@ -468,36 +477,36 @@ function aya_curl_bing_image()
 //获取百度翻译
 function aya_curl_baidu_translator($name)
 {
-    $api_url  = 'https://fanyi-api.baidu.com/api/trans/vip/translate';
-    $app_id   = 'baidu_app_id';
-    $app_key  = 'baidu_api_key';
+    $api_url = 'https://fanyi-api.baidu.com/api/trans/vip/translate';
+    $app_id = 'baidu_app_id';
+    $app_key = 'baidu_api_key';
     $app_salt = rand(10000, 99999);
 
     if (!$app_id || !$app_key) {
         return false;
     }
     //生成SDK文档的签名
-    $str  = $app_id . $name . $app_salt . $app_key;
+    $str = $app_id . $name . $app_salt . $app_key;
     $sign = md5($str);
     //请求参数
     $args = array(
-        'q'     => $name,
-        'from'  => 'auto',
-        'to'    => 'en',
+        'q' => $name,
+        'from' => 'auto',
+        'to' => 'en',
         'appid' => $app_id,
-        'salt'  => $app_salt,
-        'sign'  => $sign,
+        'salt' => $app_salt,
+        'sign' => $sign,
     );
     //使用WP的 POST 请求方法
     $wp_post_args = array(
-        'method'      => 'POST',
-        'timeout'     => 45,
+        'method' => 'POST',
+        'timeout' => 45,
         'redirection' => 5,
         'httpversion' => '1.0',
-        'blocking'    => true,
-        'headers'     => array(),
-        'body'        => $args,
-        'cookies'     => array(),
+        'blocking' => true,
+        'headers' => array(),
+        'body' => $args,
+        'cookies' => array(),
     );
 
     //发送请求

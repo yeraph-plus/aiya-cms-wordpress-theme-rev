@@ -153,7 +153,7 @@
         Alpine.data("customizer", () => ({
             showCustomizer: false,
         }));
-        Alpine.data("cookieconsent", () => ({
+        Alpine.data("cookieConsent", () => ({
             init() {},
         }));
         Alpine.data("editorComponent", () => ({

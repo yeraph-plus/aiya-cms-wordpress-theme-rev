@@ -12,8 +12,8 @@ if (!defined('ABSPATH')) exit;
  * 
  */
 
-if (!class_exists('HTTP_Request')) {
-    class HTTP_Request
+if (!class_exists('AYA_HTTP_Request')) {
+    class AYA_HTTP_Request
     {
         private static $options;
         private $curl;
@@ -146,11 +146,11 @@ if (!class_exists('HTTP_Request')) {
             }
 
             //转换为一个对象打包返回
-            return new HTTP_Response($http_status, $ress_headers, $response);
+            return new AYA_HTTP_Response($http_status, $ress_headers, $response);
         }
     }
 
-    class HTTP_Response
+    class AYA_HTTP_Response
     {
         public $status, $headers, $data;
 

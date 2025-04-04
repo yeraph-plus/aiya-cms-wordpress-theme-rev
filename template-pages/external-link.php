@@ -20,7 +20,7 @@ aya_template_load('header');
             <div class="px-8 py-8 text-center before:container before:absolute before:left-1/2 before:-translate-x-1/2 before:rounded-full before:bg-[linear-gradient(180deg,#4361EE_0%,rgba(67,97,238,0)_50.73%)] before:aspect-square before:opacity-10 md:py-20">
                 <div class="relative m-5">
                     <img alt="loading" class="mx-auto w-[360px] max-w-xs object-cover md:-mt-16 md:max-w-xl" src="<?php aya_echo($external_page_image); ?>">
-                    <?php if ($checked === true): ?>
+                    <?php if ($checked): ?>
                         <h5 class="m-10 font-semibold text-base md:text-2xl">
                             <?php aya_echo(__('即将离开', 'AIYA')); ?>
                         </h5>
@@ -29,7 +29,7 @@ aya_template_load('header');
                         </p>
                         <p class="m-10 flex items-center justify-center font-normal text-base">
                             <a href="<?php aya_echo($external_url); ?>" class="btn btn-primary underline mx-1 text-primary flex items-center justify-center" target="_blank">
-                                <i data-feather="external-link" width="16" height="16" class="animate-spin mr-2"></i>
+                                <i data-feather="external-link" width="16" height="16" class="mr-2"></i>
                                 <?php aya_echo($external_url); ?>
                             </a>
                         </p>

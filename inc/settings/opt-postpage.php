@@ -39,7 +39,7 @@ AYF::new_opt([
         ],
         [
             'title' => '使用 DOMDocument 处理',
-            'desc' => '标签属性匹配更精准，但在文本量较少时性能更差（[del] 什么年代了还在用传统 preg_match_all [/del]）',
+            'desc' => '标签属性匹配更精准，但性能更差（[del] 什么年代了还在用传统 preg_match_all [/del]）',
             'id' => 'site_content_dom_handler_bool',
             'type' => 'switch',
             'default' => false,
@@ -59,6 +59,13 @@ AYF::new_opt([
             'title' => '添加链接内链',
             'desc' => '给文章正文内链接标签自动添加 [code]rel="nofollow"[/code] 和 [code]target="_blank"[/code] 属性（仅对外部链接生效）',
             'id' => 'site_content_link_filter_bool',
+            'type' => 'switch',
+            'default' => true,
+        ],
+        [
+            'title' => '添加标题锚点',
+            'desc' => '给文章正文内标题标签自动添加锚点id属性',
+            'id' => 'site_content_title_filter_bool',
             'type' => 'switch',
             'default' => true,
         ],
@@ -96,6 +103,10 @@ AYF::new_opt([
         [
             'desc' => '自动功能',
             'type' => 'title_2',
+        ],
+        [
+            'desc' => '警告：以下功能直接操作文章数据，会覆盖原有数据，使用前请先备份及测试。',
+            'type' => 'warning',
         ],
         [
             'desc' => '*此功能使用 [code]jxlwqq/chinese-typesetting[/code] 项目创建：[url="https://github.com/jxlwqq/chinese-typesetting"]查看文档[/url]',
@@ -146,11 +157,5 @@ AYF::new_opt([
             'type' => 'switch',
             'default' => false,
         ],
-        /*
-        [
-            'desc' => '评论过滤',
-            'type' => 'title_2',
-        ],
-        */
     ]
 ]);

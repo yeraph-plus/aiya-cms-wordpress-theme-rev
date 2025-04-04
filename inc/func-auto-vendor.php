@@ -13,6 +13,7 @@ use Jxlwqq\ChineseTypesetting\ChineseTypesetting;
 use Overtrue\Pinyin\Pinyin;
 use Overtrue\PHPOpenCC\OpenCC;
 //use Overtrue\PHPOpenCC\Strategy;
+//use Overtrue\ChineseCalendar\Calendar;
 
 //应用中文格式化实例
 function aya_chs_type_setting($content, $correct_array)
@@ -43,7 +44,7 @@ function aya_pinyin_permalink($slug, $abbr = false)
     if ($abbr === true) {
         $slug = $pinyin->permalink($slug, $divider);
     } else {
-        $slug = $pinyin->abbr($slug, $divider);
+        $slug = $pinyin->abbr($slug);
     }
     //截取最大长度
     $slug = aya_trim_slug($slug, $length, $divider);
@@ -76,5 +77,23 @@ function aya_opencc_setting($content, $drive = 's2t')
     $converter = new OpenCC();
 
     //进行转换
-    return $converter->convert($content, $drive);
+    return $converter->convert($content, 'T2JP');
+}
+
+//应用农历转换实例
+function aya_calendar_setting($content, $drive = 's2t')
+{
+    //传入如果不是字符串
+    $content = strval($content);
+
+    //创建转换器实例
+    $calendar = new Calendar();
+
+    //date_default_timezone_set('PRC'); 
+    $result = $calendar->solar(2017, 5, 5); // 阳历
+    $result = $calendar->lunar(2017, 4, 10); // 阴历
+    $result = $calendar->solar(2017, 5, 5, 23); // 阳历，带 $hour 参数
+
+    //进行转换
+    return '';
 }

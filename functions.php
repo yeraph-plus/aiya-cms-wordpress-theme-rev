@@ -23,7 +23,8 @@
  *
  */
 
-if (!defined('ABSPATH')) die('Invalid request.');
+if (!defined('ABSPATH'))
+    die('Invalid request.');
 
 /*
  * ------------------------------------------------------------------------------
@@ -38,7 +39,7 @@ define('AYA_URI', get_template_directory_uri());
 
 /*
  * ------------------------------------------------------------------------------
- * 载入主题方法和页面组件
+ * 载入初始化方法和页面组件
  * ------------------------------------------------------------------------------
  */
 
@@ -99,8 +100,6 @@ function aya_require($name, $path = '')
 {
     if ($path === '') {
         $path = 'inc';
-    } else {
-        $path = 'inc/' . $path;
     }
 
     $in_file = AYA_PATH . '/' . $path . '/' . $name . '.php';
@@ -112,9 +111,8 @@ function aya_require($name, $path = '')
 }
 
 //索引文件
-if (file_exists(AYA_PATH . '/plugins/plugin-startup.php')) {
-    require_once AYA_PATH . '/plugins/plugin-startup.php';
-}
+aya_require('functions', 'plugins');
+
 //拦截加载，防止WP严重报错
 if (!class_exists('AYF') || !class_exists('AYP')) {
     if (!is_admin()) {
@@ -124,11 +122,9 @@ if (!class_exists('AYF') || !class_exists('AYP')) {
 
     return;
 }
-//加载 Composer 依赖
-if (file_exists(AYA_PATH . '/inc/lib/vendor/autoload.php')) {
-    require_once AYA_PATH . '/inc/lib/vendor/autoload.php';
-}
 
+//加载 Composer 依赖
+aya_require('autoload', 'inc/lib/vendor');
 //主题方法
 aya_require('func-public');
 aya_require('func-auto-vendor');
@@ -140,34 +136,32 @@ aya_require('func-template-loader');
 aya_require('func-template-data');
 aya_require('func-notify');
 //设置页面
-aya_require('opt-parent', 'settings');
-aya_require('opt-homepage', 'settings');
-aya_require('opt-postpage', 'settings');
-//aya_require('opt-ads', 'settings');
+aya_require('opt-parent', 'inc/settings');
+aya_require('opt-homepage', 'inc/settings');
+aya_require('opt-postpage', 'inc/settings');
+//aya_require('opt-ads', 'inc/settings');
 //小工具
-aya_require('widget-text-html', 'widgets');
-aya_require('widget-add-menu', 'widgets');
-aya_require('widget-comments', 'widgets');
-aya_require('widget-post-comments', 'widgets');
-aya_require('widget-post-views', 'widgets');
-aya_require('widget-post-custom', 'widgets');
-aya_require('widget-post-newest', 'widgets');
-aya_require('widget-post-random', 'widgets');
-aya_require('widget-author', 'widgets');
-aya_require('widget-search', 'widgets');
-aya_require('widget-tag-cloud', 'widgets');
-//aya_require('widget-welcome-panel', 'widgets');
+aya_require('widget-text-html', 'inc/widgets');
+aya_require('widget-add-menu', 'inc/widgets');
+aya_require('widget-comments', 'inc/widgets');
+aya_require('widget-post-comments', 'inc/widgets');
+aya_require('widget-post-views', 'inc/widgets');
+aya_require('widget-post-custom', 'inc/widgets');
+aya_require('widget-post-newest', 'inc/widgets');
+aya_require('widget-post-random', 'inc/widgets');
+aya_require('widget-author', 'inc/widgets');
+aya_require('widget-search', 'inc/widgets');
+aya_require('widget-tag-cloud', 'inc/widgets');
+//aya_require('widget-welcome-panel', 'inc/widgets');
 //短代码
-aya_require('code-basic', 'shotcodes');
-aya_require('code-hilight', 'shotcodes');
-aya_require('code-clipboard', 'shotcodes');
-//aya_require('code-collapse', 'shotcodes');
-//aya_require('code-aplayer', 'shotcodes');
-//aya_require('code-dplayer', 'shotcodes');
-//索引文件
-if (file_exists(AYA_PATH . '/plugins/plugin-extra-opt.php')) {
-    require_once AYA_PATH . '/plugins/plugin-extra-opt.php';
-}
+aya_require('code-basic', 'inc/shotcodes');
+aya_require('code-hilight', 'inc/shotcodes');
+aya_require('code-clipboard', 'inc/shotcodes');
+//aya_require('code-collapse', 'inc/shotcodes');
+//aya_require('code-aplayer', 'inc/hotcodes');
+//aya_require('code-dplayer', 'inc/shotcodes');
+//额外配置
+aya_require('opt-extra-plugin', 'plugins');
 
 /*
  * ------------------------------------------------------------------------------
@@ -232,7 +226,7 @@ AYP::action('After_Setup_Theme', array(
         'default-attachment' => 'fixed'
     )
 ));
-//注册小工具 Tips：请确保此时要注册的小工具的文件已被require_once()
+//注册小工具 Tips：请确保此时要注册的小工具的文件已被require
 AYP::action('Widget_Load', array(
     //'小工具Class名',
     'AYA_Widget_Text_Html',
@@ -299,27 +293,6 @@ AYP::action('Register_Sidebar', array(
     'single-sitebar' => __('正文页面', 'AIYA'),
     'main-sitebar' => __('工具板', 'AIYA'),
 ));
-/*
-//注册自定义文章类型
-AYP::action('Register_Post_Type', array(
-    //'文章类型' => array('name' => '文章类型名','slug' => '别名','icon' => '图标','in_homepage' => 允许显示在首页),
-    'tweet' => array(
-        'name' => __('推文', 'AIYA'),
-        'slug' => 'tweet',
-        'icon' => 'dashicons-format-quote',
-        'in_homepage' => false,
-    ),
-));
-//注册自定义分类法
-AYP::action('Register_Tax_Type', array(
-    //'分类法' => array('name' => '分类法名','slug' => '别名','post_type' => array('此分类法适用的文章类型',)),
-    'collect' => array(
-        'name' => __('专题', 'AIYA'),
-        'slug' => 'collect',
-        'post_type' => array('post'),
-    ),
-));
-*/
 //注册自定义模板页面
 AYP::action('Template_New_Page', array(
     //'模板名' => '模板文件路径',
