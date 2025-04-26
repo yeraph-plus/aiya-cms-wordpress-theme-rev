@@ -154,7 +154,7 @@
             showCustomizer: false,
         }));
         Alpine.data("cookieConsent", () => ({
-            init() {},
+            init() { },
         }));
         Alpine.data("editorComponent", () => ({
             init() {
@@ -165,36 +165,6 @@
                     toolbar: false,
                     url: "src",
                 });
-            },
-        }));
-        Alpine.data("ajaxClickLikes", () => ({
-            saved: Alpine.$persist([]).as("LikesList"),
-            responseLikes: 0,
-            init() {
-                this.responseLikes = parseInt(this.$el.dataset.initialLikes || 0);
-            },
-            sendClickLikes(postID) {
-                if (this.saved.includes(postID)) return;
-
-                fetch($ajaxObj.url, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded",
-                        "X-Requested-With": "XMLHttpRequest",
-                        "X-WP-Nonce": $ajaxObj.nonce,
-                    },
-                    body: new URLSearchParams({
-                        action: "click_likes",
-                        post_id: postID,
-                    }),
-                })
-                    .then((response) => response.json())
-                    .then((data) => {
-                        if (data.status === "done") {
-                            this.responseLikes++;
-                        }
-                    });
-                this.saved.push(postID);
             },
         }));
         Alpine.data("autoCountdown", () => ({
@@ -267,6 +237,94 @@
                     console.error("Copy failed:", e.action);
                     //clipboard.destroy();
                 });
+            },
+        }));
+        Alpine.data("ajaxClickLikes", () => ({
+            saved: Alpine.$persist([]).as("LikesList"),
+            responseLikes: 0,
+            init() {
+                this.responseLikes = parseInt(this.$el.dataset.initialLikes || 0);
+            },
+            sendClickLikes(postID) {
+                if (this.saved.includes(postID)) return;
+
+                fetch($ajaxObj.url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded",
+                        "X-Requested-With": "XMLHttpRequest",
+                        "X-WP-Nonce": $ajaxObj.nonce,
+                    },
+                    body: new URLSearchParams({
+                        action: "click_likes",
+                        post_id: postID,
+                    }),
+                })
+                    .then((response) => response.json())
+                    .then((data) => {
+                        if (data.status === "done") {
+                            this.responseLikes++;
+                        }
+                    });
+                this.saved.push(postID);
+            },
+        }));
+        Alpine.data("singleTocList", () => ({
+            tocList: [],
+            init() {
+                const content = document.querySelector(".editor-modality");
+                const headings = content.querySelectorAll('h1, h2, h3, h4')
+                const tree = this.tree(headings)
+                this.items = tree
+            },
+            tree(headings) {
+                const tree = []
+                const stack = [{ children: tree, level: 0 }]
+
+                headings.forEach(heading => {
+                    const level = parseInt(heading.nodeName.substring(1))
+                    const id = heading.id || this.slugify(heading.textContent)
+
+                    if (!heading.id) {
+                        heading.id = id // 自动设置锚点
+                    }
+
+                    const node = {
+                        id,
+                        text: heading.textContent,
+                        level,
+                        children: []
+                    }
+
+                    while (stack.length > 1 && level <= stack[stack.length - 1].level) {
+                        stack.pop()
+                    }
+
+                    stack[stack.length - 1].children.push(node)
+                    stack.push(node)
+                })
+
+                return tree
+            },
+            slugify(text) {
+                return text.toLowerCase()
+                    .replace(/[^\w\s]/g, '')
+                    .replace(/\s+/g, '-')
+            },
+            scrollTo(id) {
+                document.getElementById(id).scrollIntoView({
+                    behavior: 'smooth'
+                })
+            },
+            renderChildren(children) {
+                return children.map(child => `
+                    <ul>
+                        <li class="toc-level-${child.level}" @click="scrollTo('${child.id}')" >
+                            <a>${child.text}</a>
+                            ${child.children.length > 0 ? this.renderChildren(child.children) : ''}
+                        </li>
+                    </ul>
+                `).join('')
             },
         }));
         //app - global store

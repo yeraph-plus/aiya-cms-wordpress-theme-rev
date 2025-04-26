@@ -17,9 +17,6 @@ add_filter('private_title_format', 'aya_theme_remove_protected_title_format');
 //添加钩子 修改阅读更多文本
 add_filter('excerpt_more', 'aya_theme_excerpt_more_filter');
 
-//添加钩子 强制排除评论表单站点字段
-add_filter('comment_form_default_fields', 'aya_theme_comment_field_filter');
-
 //一言
 function aya_theme_admin_hello_hitokoto()
 {
@@ -44,6 +41,7 @@ function aya_theme_excerpt_more_filter()
 
 //添加钩子
 add_filter('the_content', 'aya_post_content_filter_format');
+
 //合并方法
 function aya_post_content_filter_format($content)
 {
@@ -139,6 +137,7 @@ function aya_content_filter_dom_document($content, $encode_utf8 = false)
     }
     //保存
     $this_content = $dom->saveHTML();
+
     return $this_content;
 }
 
@@ -146,25 +145,24 @@ function aya_content_filter_dom_document($content, $encode_utf8 = false)
 function aya_content_filter_link_tag($content)
 {
     //遍历
-    $matches = preg_match_all('/<a(.*?)href="(.*?)"(.*?)>/', $content, $urls);
+    $matches = preg_match_all('/<a[^>]*href=["\']([^"\']+)["\'][^>]*>/', $content, $urls);
     //如果存在a标签
-    if (!is_null($urls)) {
+    if (!empty($matches) && !empty($urls[1])) {
         $redirect_option = aya_opt('site_content_link_jump_page_type', 'postpage');
-        foreach ($urls[2] as $url) {
-            //如果是外部链接
+        foreach ($urls[1] as $url) {
+            // 如果是外部链接
             if (cur_is_external_url($url)) {
-                //外链提示页面
+                // 外链提示页面
                 if ($redirect_option == 'link') {
                     $url = add_query_arg('target', urlencode($url), home_url('/link/'));
                     $content = str_replace("href=\"$url\"", "href=\"" . $url . "\" rel=\"nofollow\"", $content);
                 }
-                //内跳页面
+                // 内跳页面
                 else if ($redirect_option == 'go') {
-
                     $url = add_query_arg('url', base64_encode($url), home_url('/go/'));
                     $content = str_replace("href=\"$url\"", "href=\"" . $url . "\" rel=\"nofollow\" target=\"_blank\"", $content);
                 }
-                //只添加nofollow
+                // 只添加 nofollow
                 else {
                     $content = str_replace("href=\"$url\"", "href=\"" . $url . "\" rel=\"nofollow\" target=\"_blank\"", $content);
                 }

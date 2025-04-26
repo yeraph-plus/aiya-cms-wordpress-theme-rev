@@ -58,13 +58,25 @@ $post_disclaimer_text = aya_opt('site_single_disclaimer_text', 'postpage');
     <?php endif; ?>
     <!-- The content start -->
     <div x-data="editorComponent" class="editor-modality">
-        <div class="js-toc"></div>
         <?php
         //摘要
         if ($post_data->excerpt != ''): ?>
-            <p class="text-dark p-4"><?php aya_echo($post_data->excerpt); ?></p>
+            <p class="text-dark p-4">
+                <?php aya_echo($post_data->excerpt); ?>
+            </p>
         <?php endif; ?>
-        <?php aya_echo($post_data->content); ?>
+        <?php
+        //提示标签
+        aya_single_status_tags();
+        ?>
+        <?php
+        //目录模板
+        aya_template_load('units/single-toc');
+        ?>
+        <?php
+        //正文
+        aya_echo($post_data->content);
+        ?>
     </div>
     <!-- The content end -->
     <div class="relative flex items-center justify-center py-4" x-data="ajaxClickLikes"
@@ -85,7 +97,10 @@ $post_disclaimer_text = aya_opt('site_single_disclaimer_text', 'postpage');
     <?php endif; ?>
     <div
         class="relative flex items-center justify-start overflow-hidden whitespace-nowrap border-t border-[#e0e6ed] dark:border-[#1b2e4b] pt-4">
-        <?php aya_single_badge_tags(); ?>
+        <?php
+        //标签
+        aya_single_badge_tags();
+        ?>
     </div>
 </div>
 

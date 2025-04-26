@@ -23,8 +23,9 @@
  *
  */
 
-if (!defined('ABSPATH'))
+if (!defined('ABSPATH')) {
     die('Invalid request.');
+}
 
 /*
  * ------------------------------------------------------------------------------
@@ -133,7 +134,7 @@ aya_require('func-wp-scripts');
 aya_require('func-wp-emends');
 aya_require('func-wp-content');
 aya_require('func-template-loader');
-aya_require('func-template-data');
+aya_require('func-template');
 aya_require('func-notify');
 //设置页面
 aya_require('opt-parent', 'inc/settings');
