@@ -338,7 +338,7 @@ function aya_single_badge_tags($post_id = 0)
 }
 
 //文章顶部中显示标签
-function aya_single_status_tags($post_id = 0)
+function aya_tax_status_content_filter($post_id = 0)
 {
     $terms = get_the_terms($post_id, 'status');
 

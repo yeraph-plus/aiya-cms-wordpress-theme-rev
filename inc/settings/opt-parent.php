@@ -1,6 +1,9 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+//启动框架
+$AYF = new AYF();
+
 /**
  * NOTE:
  * 
