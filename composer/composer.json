@@ -1,0 +1,8 @@
+{
+    "require": {
+        "overtrue/php-opencc": "^1.0",
+        "overtrue/pinyin": "^5.3",
+        "metowolf/meting": "^1.5",
+        "jxlwqq/chinese-typesetting": "^1.2"
+    }
+}
